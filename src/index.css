@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #050505;
+    color: #FCF6BA;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Ornate Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #080603;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #BF953F 0%, #B38728 50%, #AA771C 100%);
+    border-radius: 4px;
+    border: 1px solid rgba(252, 246, 186, 0.2);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #FCF6BA 0%, #BF953F 50%, #B38728 100%);
+  }
+}
+
+@layer utilities {
+  /* Metallic Gold Foil Gradients */
+  .text-gold-foil {
+    background: linear-gradient(135deg, #FCF6BA 0%, #BF953F 25%, #FCF6BA 50%, #B38728 75%, #AA771C 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-gold-bright {
+    background: linear-gradient(135deg, #FFFFFF 0%, #FCF6BA 30%, #BF953F 70%, #AA771C 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-gold-soft {
+    background: linear-gradient(180deg, #FCF6BA 0%, #D4AF37 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .border-gold-gradient {
+    border-image: linear-gradient(135deg, #BF953F 0%, #FCF6BA 40%, #B38728 70%, #AA771C 100%) 1;
+  }
+
+  .border-gold-subtle {
+    border-color: rgba(212, 175, 55, 0.25);
+  }
+
+  /* Shimmer Animation for Metallic Text */
+  .animate-shimmer-fast {
+    animation: goldShimmer 4s ease-in-out infinite;
+  }
+
+  @keyframes goldShimmer {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  /* Chamfered Royal Corner Clips */
+  .chamfer-sm {
+    clip-path: polygon(
+      8px 0, 
+      calc(100% - 8px) 0, 
+      100% 8px, 
+      100% calc(100% - 8px), 
+      calc(100% - 8px) 100%, 
+      8px 100%, 
+      0 calc(100% - 8px), 
+      0 8px
+    );
+  }
+
+  .chamfer-md {
+    clip-path: polygon(
+      14px 0, 
+      calc(100% - 14px) 0, 
+      100% 14px, 
+      100% calc(100% - 14px), 
+      calc(100% - 14px) 100%, 
+      14px 100%, 
+      0 calc(100% - 14px), 
+      0 14px
+    );
+  }
+
+  .chamfer-lg {
+    clip-path: polygon(
+      20px 0, 
+      calc(100% - 20px) 0, 
+      100% 20px, 
+      100% calc(100% - 20px), 
+      calc(100% - 20px) 100%, 
+      20px 100%, 
+      0 calc(100% - 20px), 
+      0 20px
+    );
+  }
+
+  /* Royal Card Glow */
+  .royal-card-glow {
+    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.9), 
+                0 0 25px 2px rgba(191, 149, 63, 0.12),
+                inset 0 0 20px rgba(252, 246, 186, 0.03);
+  }
+
+  .royal-card-glow-hover:hover {
+    box-shadow: 0 15px 45px -5px rgba(0, 0, 0, 0.95), 
+                0 0 35px 4px rgba(212, 175, 55, 0.22),
+                inset 0 0 25px rgba(252, 246, 186, 0.06);
+  }
+}
